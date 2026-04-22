@@ -1,0 +1,50 @@
+// Version: 1.0.0
+type AnalysisResult__22957431 =
+  {
+    aiProbability : Float;
+    confidenceScore : Float;
+    evidenceList : [EvidenceItem__790279691];
+    id : Nat;
+    mediaType : MediaType__1034261536;
+    realProbability : Float;
+    suspiciousZones : [SuspiciousZone__792319487];
+    thumbnailUrl : Text;
+    timestamp : Int;
+    userId : Principal;
+    verdict : Verdict__219105368;
+    videoTimeline : [VideoTimestampEvent__441521928]
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type EvidenceItem__790279691 =
+  {description : Text; name : Text; severity : Text};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type MediaType__1034261536 = {#image; #video};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type Sensitivity__774250385 = {#high; #low; #medium};
+type SuspiciousZone__792319487 =
+  {height : Float; name : Text; width : Float; x : Float; y : Float};
+type UserSettings__1071812399 =
+  {sensitivity : Sensitivity__774250385; userId : Principal};
+type Verdict__219105368 = {#ai; #real};
+type VideoTimestampEvent__441521928 =
+  {description : Text; name : Text; timestampSeconds : Float};
+actor {
+  stable nextId : {var value : Nat};
+  stable results :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?AnalysisResult__22957431]];
+      var elementIndex : Nat__490723111
+    };
+  stable settingsMap :
+    {
+      var root : Node__46230540<Principal, UserSettings__1071812399>;
+      var size : Nat__490723111
+    }
+};

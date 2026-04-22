@@ -1,0 +1,24 @@
+{
+  "overview": "DeepFake Shield AI is an AI-powered truth verification app that analyzes images and videos to detect whether they are real or AI-generated/deepfake. Features a dark futuristic cybersecurity theme with neon accents, glassmorphism cards, and a simulated ensemble AI detection engine with confidence scores, evidence indicators, and visual zone highlighting.",
+  "features": [
+    "Image deepfake detection with 7 forensic checks and glowing red suspicious zone overlays",
+    "Video deepfake detection with timeline bar and flagged timestamps for anomalies",
+    "Simulated ensemble AI engine (CNN + Vision Transformer + Forensic analysis) with realistic confidence scores",
+    "Live camera mode with real-time face detection box and live authenticity score",
+    "Full 8-screen app: Splash, Auth, Dashboard, Analysis, Results, History, Settings, Camera",
+    "Dark cybersecurity theme with neon blue/green/red accents, glassmorphism cards, smooth animations",
+    "History screen with thumbnail previews, verdicts, and confidence scores",
+    "Internet Identity login for persistent secure sessions"
+  ],
+  "category": "security-verification",
+  "tags": [
+    "deepfake",
+    "ai-detection",
+    "media-verification",
+    "cybersecurity",
+    "image-analysis",
+    "video-analysis",
+    "truth-verification"
+  ],
+  "last_updated": "2026-04-21T22:30:12.963Z"
+}

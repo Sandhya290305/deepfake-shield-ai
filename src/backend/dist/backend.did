@@ -1,0 +1,69 @@
+type VideoTimestampEvent = 
+ record {
+   description: text;
+   name: text;
+   timestampSeconds: float64;
+ };
+type Verdict = 
+ variant {
+   ai;
+   real;
+ };
+type UserSettings = 
+ record {
+   sensitivity: Sensitivity;
+   userId: principal;
+ };
+type SuspiciousZone = 
+ record {
+   height: float64;
+   name: text;
+   width: float64;
+   x: float64;
+   y: float64;
+ };
+type Sensitivity = 
+ variant {
+   high;
+   low;
+   medium;
+ };
+type MediaType = 
+ variant {
+   image;
+   video;
+ };
+type EvidenceItem = 
+ record {
+   description: text;
+   name: text;
+   severity: text;
+ };
+type AnalysisResult = 
+ record {
+   aiProbability: float64;
+   confidenceScore: float64;
+   evidenceList: vec EvidenceItem;
+   id: nat;
+   mediaType: MediaType;
+   realProbability: float64;
+   suspiciousZones: vec SuspiciousZone;
+   thumbnailUrl: text;
+   timestamp: int;
+   userId: principal;
+   verdict: Verdict;
+   videoTimeline: vec VideoTimestampEvent;
+ };
+type AnalysisInput = 
+ record {
+   fileName: text;
+   mediaType: MediaType;
+   thumbnailUrl: text;
+ };
+service : {
+  analyzeMedia: (input: AnalysisInput) -> (AnalysisResult);
+  clearHistory: () -> ();
+  getHistory: () -> (vec AnalysisResult) query;
+  getSettings: () -> (UserSettings) query;
+  updateSettings: (sensitivity: Sensitivity) -> ();
+}
